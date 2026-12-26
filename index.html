@@ -8,7 +8,7 @@
 <!--
   DEMO CONTENT TO CONFIRM WITH CLIENT BEFORE LAUNCH:
   address (Lucknow placeholder), email (TechFami demo detail); phone/WhatsApp is the clinic board number,
-  all prices, "free treatment for children" (read from the board, confirm wording), doctor photo.
+  all prices, "free treatment for children" (read from the board, confirm wording), doctor photo (currently an Unsplash demo photo by Usman Yousaf).
 -->
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-anim');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -115,7 +115,7 @@
 
       <!-- doctor visiting card -->
       <div data-hero class="mt-8 flex items-center gap-4 rounded-2xl bg-white border border-ink/10 p-4 pr-6 max-w-md shadow-[0_20px_40px_-30px_rgba(20,24,51,.5)]">
-        <span class="grid place-items-center shrink-0 w-14 h-14 rounded-full bg-indigo text-white font-display text-xl">RC</span>
+        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=160&h=160&fit=crop&crop=faces&q=80&auto=format" alt="Dr. Ranjeet Choudhary (demo photo)" width="56" height="56" class="shrink-0 w-14 h-14 rounded-full object-cover ring-2 ring-lilac">
         <span class="min-w-0">
           <b class="block font-display text-lg leading-tight">Dr. Ranjeet Choudhary</b>
           <span class="block text-sm text-ink/60">DPT · BPT · MIAP · Physiotherapist</span>
@@ -267,10 +267,14 @@
     <div class="lg:col-span-5 reveal">
       <div class="relative max-w-sm mx-auto lg:mx-0">
         <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-[32px] bg-signal"></div>
-        <div class="relative aspect-[4/5] rounded-[32px] bg-indigo overflow-hidden grid place-items-center">
-          <span class="font-display text-[120px] text-white/15 leading-none select-none">RC</span>
-          <span class="absolute bottom-4 left-4 right-4 rounded-xl bg-white/90 text-ink text-xs font-medium px-3 py-2 text-center">Doctor's photo goes here</span>
-        </div>
+        <figure class="relative aspect-[4/5] rounded-[32px] bg-indigo overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=800&h=1000&fit=crop&crop=faces&q=80&auto=format" alt="Dr. Ranjeet Choudhary, physiotherapist (demo photo)" class="w-full h-full object-cover" loading="lazy">
+          <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-indigo-deep/80 to-transparent"></div>
+          <figcaption class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 text-white">
+            <span class="font-display text-lg leading-tight">Dr. Ranjeet Choudhary<span class="block font-sans font-normal text-xs text-white/70">DPT · BPT · MIAP</span></span>
+            <span class="shrink-0 rounded-full bg-white/15 backdrop-blur px-2.5 py-1 text-[10px]">Demo photo</span>
+          </figcaption>
+        </figure>
       </div>
     </div>
     <div class="lg:col-span-7">
@@ -440,10 +444,14 @@
     </div>
 
     <!-- bottom bar -->
-    <div class="mt-14 pt-6 pb-24 sm:pb-20 sm:pr-24 border-t border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs text-white/50">
+    <div class="mt-14 pt-6 pb-2 border-t border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs text-white/50">
       <p>© 2026 Mahi Physiotherapy Clinic. All rights reserved.</p>
       <p class="flex items-center gap-1.5"><i data-lucide="badge-indian-rupee" class="w-3.5 h-3.5"></i>Fees displayed as per the Clinical Establishments Act rules</p>
-      <p>Website by <a href="mailto:info@techfami.com" class="text-white/75 font-semibold hover:text-blush transition-colors">TechFami</a></p>
+    </div>
+    <!-- designer credit + big wordmark -->
+    <div class="mt-12 pb-40 sm:pb-28 text-center">
+      <p class="text-[11px] font-semibold uppercase tracking-[.35em] text-white/45">Designed & developed by</p>
+      <a href="https://techfami.com" target="_blank" rel="noopener" class="block mt-3 font-display font-extrabold lowercase leading-[.85] tracking-tighter whitespace-nowrap text-[13vw] lg:text-[160px] text-transparent bg-clip-text bg-gradient-to-b from-white/30 via-white/10 to-white/0 hover:from-blush/70 hover:via-blush/20 transition-colors duration-300" aria-label="Designed and developed by TechFami, techfami.com">techfami.com</a>
     </div>
   </div>
 </footer>

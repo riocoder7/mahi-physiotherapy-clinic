@@ -20,7 +20,7 @@ Animations: word rotator (02), interactive body map, us vs them (11), click → 
 - Email: currently TechFami's demo email (info@techfami.com)
 - All fees in the fee list (placeholders)
 - "Free treatment for children": read from the board, confirm exact wording and conditions
-- Doctor's photo (placeholder box in the doctor section)
+- Doctor's photo: currently a free Unsplash demo photo ([Usman Yousaf](https://unsplash.com/photos/pTrhfmj2jDA), Unsplash License), loaded from images.unsplash.com. Replace with Dr. Ranjeet's real photo before launch
 - Opening days (the page says every day, 10 AM – 8 PM)
 
 ## Images

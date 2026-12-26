@@ -40,7 +40,9 @@
   @keyframes spot{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.6);opacity:0}}
   .fab-glow{animation:fabGlow 2.4s ease-out infinite}.fab-glow-delay{animation-delay:1.2s}
   @keyframes fabGlow{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(1.7);opacity:0}}
-  @media print{body *{visibility:hidden}#rates,#rates *{visibility:visible}#rates{position:absolute;inset:0 auto auto 0;width:100%}}
+  /* print: only the fee list, removed (not just hidden) so no blank pages */
+  @page{size:A4;margin:12mm}
+  @media print{body>*:not(main){display:none!important}main>*:not(#rates){display:none!important}#rates{padding:0!important}#rates .rounded-\[28px\]{break-inside:auto;box-shadow:none!important}#rates li{break-inside:avoid}html,body{background:#fff!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
   @media (prefers-reduced-motion:reduce){.spot::before,.fab-glow{animation:none;opacity:0}*{transition:none!important}}
 </style>
 </head>
@@ -301,6 +303,7 @@
      Central Rules 2012 rule 9(i): rates for each service displayed in local language and English. -->
 <section id="rates" class="py-24">
   <div class="mx-auto max-w-5xl px-5 lg:px-8">
+    <div class="hidden print:block mb-6 pb-4 border-b-2 border-black/20"><p class="text-2xl font-bold">Mahi Physiotherapy Clinic · Dr. Ranjeet Choudhary (DPT, BPT, MIAP)</p><p class="text-sm mt-1">Aliganj, Lucknow, Uttar Pradesh 226024 · +91 94152 03813 · Every day 10 AM – 8 PM</p><p class="text-sm mt-1">Treatment fee list / <span class="font-hindi">शुल्क सूची</span> · Updated Dec 2026</p></div>
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div>
         <h2 class="font-display text-4xl sm:text-5xl leading-tight">Fees, written clearly.</h2>

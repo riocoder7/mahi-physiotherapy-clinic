@@ -2,7 +2,7 @@
 
 - **Doctor:** Dr. Ranjeet Choudhary, DPT, BPT, MIAP (formerly Maxwell Hospital, Ghaziabad and Savitri Hospital, Gorakhpur)
 - **Category:** Physiotherapy, Neuro & Ortho Care
-- **Status:** Full landing page demo (header, hero with word rotator and "Where does it hurt?" body map, Neuro vs Ortho care, painkillers vs physio comparison, doctor profile, bilingual fee list, find us + WhatsApp booking)
+- **Status:** Full landing page demo (header, hero with word rotator and "Where does it hurt?" body map, Neuro vs Ortho care, painkillers vs physio comparison, doctor profile, bilingual fee list, find us + WhatsApp booking, full footer with links, treatments, contact and hours)
 - **Fonts:** Urbanist (headings) / Onest (body) / Mukta (Hindi), Google Fonts
 - **Colors:** Midnight #0f1a2e, violet #6d5dfc, fresh lime #d9f99d, off-white #f6f7f4
 - **Note:** Real client. Details read from the clinic's sign board.

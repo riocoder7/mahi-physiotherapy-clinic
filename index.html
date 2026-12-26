@@ -382,19 +382,78 @@
 </section>
 </main>
 
-<footer class="border-t border-ink/10 pt-10 pb-40 text-sm text-ink/55">
-  <div class="mx-auto max-w-7xl px-5 lg:px-8 flex flex-wrap items-center justify-between gap-4">
-    <span><b class="font-display text-ink text-base font-normal">Mahi Physiotherapy Clinic</b> · Dr. Ranjeet Choudhary, DPT, BPT, MIAP</span>
-    <span class="flex flex-wrap gap-x-5 gap-y-1"><a href="tel:+919415203813" class="hover:text-ink transition-colors">+91 94152 03813</a><a href="mailto:info@techfami.com" class="hover:text-ink transition-colors">info@techfami.com</a><span>© 2026</span></span>
+<footer class="bg-indigo-deep text-white">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8 pt-16 pb-10">
+    <!-- top CTA strip -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 rounded-[28px] bg-signal px-6 sm:px-10 py-8">
+      <div>
+        <p class="font-display text-2xl sm:text-3xl">Pain shouldn't wait. Book today.</p>
+        <p class="font-hindi text-white/80 mt-1">दर्द का इंतज़ार न करें, आज ही दिखाएँ</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="tel:+919415203813" class="inline-flex items-center gap-2 rounded-xl bg-white text-ink px-5 py-3.5 font-semibold hover:-translate-y-0.5 active:scale-95 transition"><i data-lucide="phone" class="w-5 h-5"></i>Call now</a>
+        <a href="https://wa.me/919415203813" class="inline-flex items-center gap-2 rounded-xl bg-indigo-deep text-white px-5 py-3.5 font-semibold hover:-translate-y-0.5 active:scale-95 transition"><i data-lucide="message-circle" class="w-5 h-5 text-blush"></i>WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- columns -->
+    <div class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <div class="flex items-center gap-3">
+          <span class="grid place-items-center w-11 h-11 rounded-full bg-signal"><i data-lucide="person-standing" class="w-6 h-6" stroke-width="2.4"></i></span>
+          <span class="leading-tight"><b class="block font-display text-xl">Mahi Physiotherapy</b><span class="font-hindi text-sm text-white/55">माही फिजियोथेरेपी क्लिनिक</span></span>
+        </div>
+        <p class="mt-5 text-sm text-white/65 leading-relaxed max-w-sm">Neuro & Ortho Care by Dr. Ranjeet Choudhary (DPT, BPT, MIAP). Hospital-trained physiotherapy for pain, injury and paralysis recovery.</p>
+        <div class="mt-5 flex flex-wrap gap-2 text-xs">
+          <span class="rounded-full border border-white/15 px-3 py-1.5">Ex-Maxwell Hospital, Ghaziabad</span>
+          <span class="rounded-full border border-white/15 px-3 py-1.5">Ex-Savitri Hospital, Gorakhpur</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-2">
+        <p class="text-xs font-semibold uppercase tracking-[.16em] text-blush">Quick links</p>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="#pain" class="text-white/65 hover:text-blush transition-colors">Where it hurts</a></li>
+          <li><a href="#care" class="text-white/65 hover:text-blush transition-colors">Neuro & Ortho care</a></li>
+          <li><a href="#doctor" class="text-white/65 hover:text-blush transition-colors">The doctor</a></li>
+          <li><a href="#rates" class="text-white/65 hover:text-blush transition-colors">Fees</a></li>
+          <li><a href="#visit" class="text-white/65 hover:text-blush transition-colors">Book a visit</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <p class="text-xs font-semibold uppercase tracking-[.16em] text-blush">Treatments</p>
+        <ul class="mt-4 grid grid-cols-2 lg:grid-cols-1 gap-x-4 gap-y-2.5 text-sm text-white/65">
+          <li>Neck & back pain</li><li>Knee & joint pain</li><li>Shoulder & elbow pain</li><li>Heel pain</li><li>Paralysis & stroke rehab</li><li>Facial palsy</li><li>Cupping therapy</li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <p class="text-xs font-semibold uppercase tracking-[.16em] text-blush">Contact</p>
+        <ul class="mt-4 space-y-3.5 text-sm">
+          <li class="flex gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-blush shrink-0 mt-0.5"></i><span class="text-white/65">Aliganj, Lucknow,<br>Uttar Pradesh 226024</span></li>
+          <li class="flex gap-3"><i data-lucide="phone" class="w-4 h-4 text-blush shrink-0 mt-0.5"></i><a href="tel:+919415203813" class="text-white/65 hover:text-blush transition-colors">+91 94152 03813</a></li>
+          <li class="flex gap-3"><i data-lucide="mail" class="w-4 h-4 text-blush shrink-0 mt-0.5"></i><a href="mailto:info@techfami.com" class="text-white/65 hover:text-blush transition-colors break-all">info@techfami.com</a></li>
+          <li class="flex gap-3"><i data-lucide="clock-4" class="w-4 h-4 text-blush shrink-0 mt-0.5"></i><span class="text-white/65">Every day, 10 AM – 8 PM</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- bottom bar -->
+    <div class="mt-14 pt-6 pb-24 sm:pb-20 sm:pr-24 border-t border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs text-white/50">
+      <p>© 2026 Mahi Physiotherapy Clinic. All rights reserved.</p>
+      <p class="flex items-center gap-1.5"><i data-lucide="badge-indian-rupee" class="w-3.5 h-3.5"></i>Fees displayed as per the Clinical Establishments Act rules</p>
+      <p>Website by <a href="mailto:info@techfami.com" class="text-white/75 font-semibold hover:text-blush transition-colors">TechFami</a></p>
+    </div>
   </div>
 </footer>
 
 <!-- ============ FLOATING CALL + WHATSAPP (always visible) ============ -->
 <div class="fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-50 flex flex-col items-end gap-3 print:hidden" aria-label="Quick contact">
-  <a href="tel:+919415203813" class="group relative grid place-items-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-indigo text-white ring-4 ring-indigo/20 shadow-[0_10px_30px_-4px_rgba(15,26,46,.6)] hover:scale-110 active:scale-95 transition-transform duration-200" aria-label="Call +91 94152 03813">
-    <span class="fab-glow absolute inset-0 rounded-full bg-indigo/50" aria-hidden="true"></span>
+  <a href="tel:+919415203813" class="group relative grid place-items-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-signal text-white ring-4 ring-signal/25 shadow-[0_10px_30px_-4px_rgba(109,93,252,.75)] hover:scale-110 active:scale-95 transition-transform duration-200" aria-label="Call +91 94152 03813">
+    <span class="fab-glow absolute inset-0 rounded-full bg-signal/50" aria-hidden="true"></span>
     <i data-lucide="phone-call" class="relative w-6 h-6 sm:w-7 sm:h-7"></i>
-    <span class="hidden sm:block absolute right-full mr-3 whitespace-nowrap rounded-full bg-indigo text-white text-sm font-semibold px-4 py-2 shadow-lg opacity-0 translate-x-2 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition duration-200">Call +91 94152 03813</span>
+    <span class="hidden sm:block absolute right-full mr-3 whitespace-nowrap rounded-full bg-signal text-white text-sm font-semibold px-4 py-2 shadow-lg opacity-0 translate-x-2 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition duration-200">Call +91 94152 03813</span>
   </a>
   <a href="https://wa.me/919415203813" target="_blank" rel="noopener" class="group relative grid place-items-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-wa text-white ring-4 ring-wa/25 shadow-[0_10px_30px_-4px_rgba(31,168,85,.8)] hover:scale-110 active:scale-95 transition-transform duration-200" aria-label="Chat on WhatsApp">
     <span class="fab-glow fab-glow-delay absolute inset-0 rounded-full bg-wa/50" aria-hidden="true"></span>

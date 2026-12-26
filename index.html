@@ -48,6 +48,16 @@
 </head>
 <body class="bg-paper text-ink font-sans antialiased">
 
+<!-- ============ DEMO: COLOUR STYLE PICKER (remove after the client chooses) ============ -->
+<div id="themeBar" class="bg-white border-b border-stone-200 text-[13px] text-stone-700 print:hidden">
+  <div class="mx-auto max-w-7xl px-4 md:px-6 py-2 flex items-center gap-3">
+    <span class="shrink-0 hidden sm:inline-flex items-center gap-1.5 font-semibold"><i data-lucide="palette" class="w-4 h-4"></i>Choose colour style:</span>
+    <span class="shrink-0 sm:hidden"><i data-lucide="palette" class="w-4 h-4"></i></span>
+    <div id="themeOptions" class="flex-1 flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="radiogroup" aria-label="Colour style"></div>
+    <button id="themeHide" class="shrink-0 grid place-items-center w-7 h-7 rounded-full hover:bg-stone-100 text-stone-500" aria-label="Hide colour picker"><i data-lucide="x" class="w-4 h-4"></i></button>
+  </div>
+</div>
+
 <!-- ============ HEADER: slim, doctor-first ============ -->
 <header id="nav" class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-ink/5 transition-shadow duration-300">
   <div class="mx-auto max-w-7xl px-5 lg:px-8 h-[72px] flex items-center justify-between gap-4">
@@ -90,7 +100,7 @@
 <main>
 <!-- ============ HERO: word rotator (02) + interactive body map ============ -->
 <section id="pain" class="relative overflow-hidden">
-  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_85%_30%,#e6e3ff_0%,transparent_70%),radial-gradient(40%_50%_at_10%_90%,#ecfccb_0%,transparent_70%)]"></div>
+  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_85%_30%,var(--color-lilac)_0%,transparent_70%),radial-gradient(40%_50%_at_10%_90%,color-mix(in_srgb,var(--color-blush)_55%,white)_0%,transparent_70%)]"></div>
   <div class="relative mx-auto max-w-7xl px-5 lg:px-8 pt-10 lg:pt-16 pb-16 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
     <!-- left -->
@@ -113,10 +123,11 @@
       </h1>
       <div id="rotDots" data-hero class="flex gap-1.5 mt-4" aria-hidden="true"><span class="h-1.5 w-6 rounded-full bg-signal transition-all"></span><span class="h-1.5 w-1.5 rounded-full bg-ink/20 transition-all"></span><span class="h-1.5 w-1.5 rounded-full bg-ink/20 transition-all"></span><span class="h-1.5 w-1.5 rounded-full bg-ink/20 transition-all"></span></div>
 
-      <p data-hero class="text-lg text-ink/65 mt-6 max-w-xl leading-relaxed">Hospital-trained physiotherapy for pain in the spine, bones, joints and muscles, and recovery after paralysis. Every treatment starts with finding the real cause.</p>
+      <p data-hero class="sm:hidden text-[15px] text-ink/65 mt-5 leading-relaxed">Hospital-trained physiotherapy for pain and paralysis. We treat the cause, not just the pain.</p>
+      <p data-hero class="hidden sm:block text-lg text-ink/65 mt-6 max-w-xl leading-relaxed">Hospital-trained physiotherapy for pain in the spine, bones, joints and muscles, and recovery after paralysis. Every treatment starts with finding the real cause.</p>
 
       <!-- doctor visiting card -->
-      <div data-hero class="mt-8 flex items-center gap-4 rounded-2xl bg-white border border-ink/10 p-4 pr-6 max-w-md shadow-[0_20px_40px_-30px_rgba(20,24,51,.5)]">
+      <div data-hero class="mt-8 flex items-center gap-4 rounded-2xl bg-white border border-ink/10 p-4 pr-6 max-w-md shadow-[0_20px_40px_-30px_color-mix(in_srgb,var(--color-ink)_50%,transparent)]">
         <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=160&h=160&fit=crop&crop=faces&q=80&auto=format" alt="Dr. Ranjeet Choudhary (demo photo)" width="56" height="56" class="shrink-0 w-14 h-14 rounded-full object-cover ring-2 ring-lilac">
         <span class="min-w-0">
           <b class="block font-display text-lg leading-tight">Dr. Ranjeet Choudhary</b>
@@ -125,15 +136,15 @@
         </span>
       </div>
 
-      <div data-hero class="mt-8 flex flex-wrap gap-3">
-        <a href="https://wa.me/919415203813?text=Namaste%20%F0%9F%99%8F%0AHello%20Mahi%20Physiotherapy%20Clinic%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20book%20a%20visit%20with%20Dr.%20Ranjeet.%0A%0AName%3A%20%0AWhere%20it%20hurts%3A%20%0APreferred%20day%20%26%20time%3A%20%0A%0AThank%20you%21" class="inline-flex items-center gap-2.5 rounded-xl bg-signal text-white px-6 py-4 font-semibold hover:bg-signal-dark hover:-translate-y-0.5 active:scale-95 transition"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Book on WhatsApp</a>
-        <a href="tel:+919415203813" class="inline-flex items-center gap-2.5 rounded-xl border border-ink/15 bg-white px-6 py-4 font-semibold hover:border-indigo hover:text-indigo active:scale-95 transition"><i data-lucide="phone" class="w-5 h-5"></i>+91 94152 03813</a>
+      <div data-hero class="mt-6 sm:mt-8 grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3">
+        <a href="https://wa.me/919930870979?text=Namaste%20%F0%9F%99%8F%0AHello%20Mahi%20Physiotherapy%20Clinic%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20book%20a%20visit%20with%20Dr.%20Ranjeet.%0A%0AName%3A%20%0AWhere%20it%20hurts%3A%20%0APreferred%20day%20%26%20time%3A%20%0A%0AThank%20you%21" class="inline-flex justify-center items-center gap-2 rounded-xl bg-signal text-white px-3 sm:px-6 py-3.5 sm:py-4 text-[15px] sm:text-base font-semibold hover:bg-signal-dark hover:-translate-y-0.5 active:scale-95 transition"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg><span class="sm:hidden">WhatsApp</span><span class="hidden sm:inline">Book on WhatsApp</span></a>
+        <a href="tel:+919930870979" class="inline-flex justify-center items-center gap-2 rounded-xl border border-ink/15 bg-white px-3 sm:px-6 py-3.5 sm:py-4 text-[15px] sm:text-base font-semibold hover:border-indigo hover:text-indigo active:scale-95 transition"><i data-lucide="phone" class="w-5 h-5"></i><span class="sm:hidden">Call</span><span class="hidden sm:inline">+91 99308 70979</span></a>
       </div>
     </div>
 
     <!-- right: body map -->
     <div data-hero class="min-w-0">
-      <div class="rounded-[32px] bg-white border border-ink/10 p-5 sm:p-7 shadow-[0_40px_80px_-50px_rgba(109,93,252,.45)]">
+      <div class="rounded-[32px] bg-white border border-ink/10 p-5 sm:p-7 shadow-[0_40px_80px_-50px_color-mix(in_srgb,var(--color-signal)_45%,transparent)]">
         <div class="flex items-end justify-between gap-3">
           <div><p class="font-display text-2xl">Where does it hurt?</p><p class="font-hindi text-ink/55">दर्द कहाँ है? नीचे टैप करें</p></div>
           <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-indigo bg-lilac rounded-full px-3 py-1.5"><i data-lucide="pointer" class="w-3.5 h-3.5"></i>Tap a point</span>
@@ -142,7 +153,7 @@
           <!-- figure -->
           <div class="relative mx-auto w-full max-w-[150px] sm:max-w-[200px] aspect-[1/2]">
             <svg viewBox="0 0 200 400" class="absolute inset-0 w-full h-full" aria-hidden="true">
-              <g fill="#e4e1ff" stroke="#0f1a2e" stroke-opacity=".3" stroke-width="2">
+              <g style="fill:color-mix(in srgb,var(--color-signal) 18%,white);stroke:var(--color-indigo)" stroke-opacity=".3" stroke-width="2">
                 <circle cx="100" cy="40" r="26"/>
                 <rect x="90" y="64" width="20" height="18" rx="6"/>
                 <path d="M58 86 Q100 74 142 86 L148 196 Q100 210 52 196 Z"/>
@@ -151,7 +162,7 @@
                 <path d="M56 196 L50 300 L56 380 Q58 392 72 392 L84 392 Q92 390 88 380 L92 300 L98 206"/>
                 <path d="M144 196 L150 300 L144 380 Q142 392 128 392 L116 392 Q108 390 112 380 L108 300 L102 206"/>
               </g>
-              <path d="M100 90 L100 196" stroke="#6d5dfc" stroke-opacity=".35" stroke-width="3" stroke-dasharray="4 6"/>
+              <path d="M100 90 L100 196" style="stroke:var(--color-signal)" stroke-opacity=".35" stroke-width="3" stroke-dasharray="4 6"/>
             </svg>
             <!-- hotspots (left/top in % of the figure box) -->
             <button class="spot absolute -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-signal text-signal ring-4 ring-white shadow" style="left:50%;top:10%" data-area="face" aria-label="Face (facial palsy)"></button>
@@ -193,7 +204,7 @@
 </section>
 
 <!-- ============ NEURO + ORTHO: two-sided split ============ -->
-<section id="care" class="py-24">
+<section id="care" class="py-14 sm:py-24">
   <div class="mx-auto max-w-7xl px-5 lg:px-8">
     <div class="max-w-2xl">
       <h2 class="font-display text-4xl sm:text-5xl leading-tight">Two kinds of care, <span class="text-signal">one clinic.</span></h2>
@@ -204,22 +215,22 @@
         <span class="absolute -right-10 -top-10 w-48 h-48 rounded-full border-[28px] border-white/5"></span>
         <p class="text-sm font-semibold text-blush uppercase tracking-[.16em]">Neuro care · <span class="font-hindi normal-case tracking-normal">न्यूरो</span></p>
         <h3 class="font-display text-3xl mt-3">For nerves, brain and movement</h3>
-        <ul class="mt-8 grid sm:grid-cols-2 gap-x-6 gap-y-5">
-          <li class="flex gap-3"><i data-lucide="brain" class="w-5 h-5 text-blush shrink-0 mt-0.5"></i><span><b class="block font-semibold">Paralysis & stroke</b><span class="text-white/60 text-sm">Walking, balance, hand function</span></span></li>
-          <li class="flex gap-3"><i data-lucide="smile" class="w-5 h-5 text-blush shrink-0 mt-0.5"></i><span><b class="block font-semibold">Facial palsy</b><span class="text-white/60 text-sm">One side of the face drooping</span></span></li>
-          <li class="flex gap-3"><i data-lucide="zap" class="w-5 h-5 text-blush shrink-0 mt-0.5"></i><span><b class="block font-semibold">Nerve pain</b><span class="text-white/60 text-sm">Tingling, numbness, sciatica</span></span></li>
-          <li class="flex gap-3"><i data-lucide="footprints" class="w-5 h-5 text-blush shrink-0 mt-0.5"></i><span><b class="block font-semibold">Balance & walking</b><span class="text-white/60 text-sm">Fewer falls, more confidence</span></span></li>
+        <ul class="mt-6 sm:mt-8 grid grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-4 sm:gap-y-5">
+          <li class="flex gap-2.5 sm:gap-3 text-[15px] sm:text-base"><i data-lucide="brain" class="w-5 h-5 text-blush shrink-0 mt-0.5"></i><span><b class="block font-semibold">Paralysis & stroke</b><span class="hidden sm:block text-white/60 text-sm">Walking, balance, hand function</span></span></li>
+          <li class="flex gap-2.5 sm:gap-3 text-[15px] sm:text-base"><i data-lucide="smile" class="w-5 h-5 text-blush shrink-0 mt-0.5"></i><span><b class="block font-semibold">Facial palsy</b><span class="hidden sm:block text-white/60 text-sm">One side of the face drooping</span></span></li>
+          <li class="flex gap-2.5 sm:gap-3 text-[15px] sm:text-base"><i data-lucide="zap" class="w-5 h-5 text-blush shrink-0 mt-0.5"></i><span><b class="block font-semibold">Nerve pain</b><span class="hidden sm:block text-white/60 text-sm">Tingling, numbness, sciatica</span></span></li>
+          <li class="flex gap-2.5 sm:gap-3 text-[15px] sm:text-base"><i data-lucide="footprints" class="w-5 h-5 text-blush shrink-0 mt-0.5"></i><span><b class="block font-semibold">Balance & walking</b><span class="hidden sm:block text-white/60 text-sm">Fewer falls, more confidence</span></span></li>
         </ul>
       </article>
       <article class="reveal relative overflow-hidden rounded-[32px] bg-blush p-8 sm:p-10">
         <span class="absolute -right-10 -top-10 w-48 h-48 rounded-full border-[28px] border-signal/10"></span>
         <p class="text-sm font-semibold text-signal uppercase tracking-[.16em]">Ortho care · <span class="font-hindi normal-case tracking-normal">आर्थो</span></p>
         <h3 class="font-display text-3xl mt-3">For spine, bones, joints and muscles</h3>
-        <ul class="mt-8 grid sm:grid-cols-2 gap-x-6 gap-y-5">
-          <li class="flex gap-3"><i data-lucide="activity" class="w-5 h-5 text-signal shrink-0 mt-0.5"></i><span><b class="block font-semibold">Spine & slip disc</b><span class="text-ink/60 text-sm">Neck and lower back pain</span></span></li>
-          <li class="flex gap-3"><i data-lucide="bone" class="w-5 h-5 text-signal shrink-0 mt-0.5"></i><span><b class="block font-semibold">Joint pain</b><span class="text-ink/60 text-sm">Knee, shoulder, elbow, heel</span></span></li>
-          <li class="flex gap-3"><i data-lucide="dumbbell" class="w-5 h-5 text-signal shrink-0 mt-0.5"></i><span><b class="block font-semibold">After fracture or surgery</b><span class="text-ink/60 text-sm">Get strength and movement back</span></span></li>
-          <li class="flex gap-3"><i data-lucide="circle-dot" class="w-5 h-5 text-signal shrink-0 mt-0.5"></i><span><b class="block font-semibold">Cupping therapy</b><span class="text-ink/60 text-sm">For tight, painful muscles</span></span></li>
+        <ul class="mt-6 sm:mt-8 grid grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-4 sm:gap-y-5">
+          <li class="flex gap-2.5 sm:gap-3 text-[15px] sm:text-base"><i data-lucide="activity" class="w-5 h-5 text-signal shrink-0 mt-0.5"></i><span><b class="block font-semibold">Spine & slip disc</b><span class="hidden sm:block text-ink/60 text-sm">Neck and lower back pain</span></span></li>
+          <li class="flex gap-2.5 sm:gap-3 text-[15px] sm:text-base"><i data-lucide="bone" class="w-5 h-5 text-signal shrink-0 mt-0.5"></i><span><b class="block font-semibold">Joint pain</b><span class="hidden sm:block text-ink/60 text-sm">Knee, shoulder, elbow, heel</span></span></li>
+          <li class="flex gap-2.5 sm:gap-3 text-[15px] sm:text-base"><i data-lucide="dumbbell" class="w-5 h-5 text-signal shrink-0 mt-0.5"></i><span><b class="block font-semibold">After fracture or surgery</b><span class="hidden sm:block text-ink/60 text-sm">Get strength and movement back</span></span></li>
+          <li class="flex gap-2.5 sm:gap-3 text-[15px] sm:text-base"><i data-lucide="circle-dot" class="w-5 h-5 text-signal shrink-0 mt-0.5"></i><span><b class="block font-semibold">Cupping therapy</b><span class="hidden sm:block text-ink/60 text-sm">For tight, painful muscles</span></span></li>
         </ul>
       </article>
     </div>
@@ -227,7 +238,7 @@
 </section>
 
 <!-- ============ US VS THEM (11): painkillers alone vs physio ============ -->
-<section class="pb-24">
+<section class="pb-14 sm:pb-24">
   <div class="mx-auto max-w-5xl px-5 lg:px-8">
     <div class="text-center max-w-2xl mx-auto">
       <h2 class="font-display text-4xl sm:text-5xl leading-tight">Why not just take a painkiller?</h2>
@@ -264,10 +275,10 @@
 </section>
 
 <!-- ============ DOCTOR ============ -->
-<section id="doctor" class="bg-white border-y border-ink/5 py-24">
+<section id="doctor" class="bg-white border-y border-ink/5 py-14 sm:py-24">
   <div class="mx-auto max-w-7xl px-5 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
     <div class="lg:col-span-5 reveal">
-      <div class="relative max-w-sm mx-auto lg:mx-0">
+      <div class="relative max-w-[240px] sm:max-w-sm mx-auto lg:mx-0">
         <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-[32px] bg-signal"></div>
         <figure class="relative aspect-[4/5] rounded-[32px] bg-indigo overflow-hidden">
           <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=800&h=1000&fit=crop&crop=faces&q=80&auto=format" alt="Dr. Ranjeet Choudhary, physiotherapist (demo photo)" class="w-full h-full object-cover" loading="lazy">
@@ -284,10 +295,10 @@
       <h2 class="font-display text-4xl sm:text-5xl leading-tight mt-3">Dr. Ranjeet Choudhary</h2>
       <p class="font-hindi text-xl text-ink/55 mt-1">डॉ. रंजीत चौधरी</p>
       <p class="text-lg text-ink/65 mt-5 leading-relaxed max-w-2xl">After working in two well-known hospitals, Dr. Ranjeet opened Mahi Physiotherapy Clinic to give patients the same hospital-level care close to home, with time to explain every step.</p>
-      <div class="mt-8 grid sm:grid-cols-3 gap-3">
-        <div class="rounded-2xl bg-paper border border-ink/10 p-4"><b class="font-display text-2xl text-indigo">BPT</b><p class="text-sm text-ink/60 mt-1">Bachelor of Physiotherapy</p></div>
-        <div class="rounded-2xl bg-paper border border-ink/10 p-4"><b class="font-display text-2xl text-indigo">DPT</b><p class="text-sm text-ink/60 mt-1">Diploma in Physiotherapy</p></div>
-        <div class="rounded-2xl bg-paper border border-ink/10 p-4"><b class="font-display text-2xl text-indigo">MIAP</b><p class="text-sm text-ink/60 mt-1">Member, Indian Association of Physiotherapists</p></div>
+      <div class="mt-6 sm:mt-8 grid grid-cols-3 gap-2 sm:gap-3">
+        <div class="rounded-2xl bg-paper border border-ink/10 p-3 sm:p-4"><b class="font-display text-xl sm:text-2xl text-indigo">BPT</b><p class="text-[11px] sm:text-sm leading-snug text-ink/60 mt-1">Bachelor of Physiotherapy</p></div>
+        <div class="rounded-2xl bg-paper border border-ink/10 p-3 sm:p-4"><b class="font-display text-xl sm:text-2xl text-indigo">DPT</b><p class="text-[11px] sm:text-sm leading-snug text-ink/60 mt-1">Diploma in Physiotherapy</p></div>
+        <div class="rounded-2xl bg-paper border border-ink/10 p-3 sm:p-4"><b class="font-display text-xl sm:text-2xl text-indigo">MIAP</b><p class="text-[11px] sm:text-sm leading-snug text-ink/60 mt-1">Member, Indian Association of Physiotherapists</p></div>
       </div>
       <p class="mt-8 text-xs font-semibold uppercase tracking-[.16em] text-ink/45">Has worked at</p>
       <div class="mt-3 flex flex-wrap gap-3">
@@ -301,9 +312,9 @@
 <!-- ============ RATE CARD (UP rate-display rule) ============ -->
 <!-- PLACEHOLDER RATES: replace with the clinic's real fees. Clinical Establishments Act 2010 (adopted by UP),
      Central Rules 2012 rule 9(i): rates for each service displayed in local language and English. -->
-<section id="rates" class="py-24">
+<section id="rates" class="py-14 sm:py-24">
   <div class="mx-auto max-w-5xl px-5 lg:px-8">
-    <div class="hidden print:block mb-6 pb-4 border-b-2 border-black/20"><p class="text-2xl font-bold">Mahi Physiotherapy Clinic · Dr. Ranjeet Choudhary (DPT, BPT, MIAP)</p><p class="text-sm mt-1">Aliganj, Lucknow, Uttar Pradesh 226024 · +91 94152 03813 · Every day 10 AM – 8 PM</p><p class="text-sm mt-1">Treatment fee list / <span class="font-hindi">शुल्क सूची</span> · Updated Dec 2026</p></div>
+    <div class="hidden print:block mb-6 pb-4 border-b-2 border-black/20"><p class="text-2xl font-bold">Mahi Physiotherapy Clinic · Dr. Ranjeet Choudhary (DPT, BPT, MIAP)</p><p class="text-sm mt-1">Aliganj, Lucknow, Uttar Pradesh 226024 · +91 99308 70979 · Every day 10 AM – 8 PM</p><p class="text-sm mt-1">Treatment fee list / <span class="font-hindi">शुल्क सूची</span> · Updated Dec 2026</p></div>
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div>
         <h2 class="font-display text-4xl sm:text-5xl leading-tight">Fees, written clearly.</h2>
@@ -333,7 +344,7 @@
 </section>
 
 <!-- ============ VISIT + BOOK ============ -->
-<section id="visit" class="pb-24">
+<section id="visit" class="pb-14 sm:pb-24">
   <div class="mx-auto max-w-7xl px-5 lg:px-8 grid lg:grid-cols-12 gap-6">
     <!-- find the board -->
     <div class="lg:col-span-5 rounded-[32px] bg-indigo-deep text-white p-6 sm:p-8 flex flex-col">
@@ -345,7 +356,7 @@
       <div class="mt-6 grid gap-4 text-sm">
         <div class="flex gap-3"><i data-lucide="map-pin" class="w-5 h-5 text-blush shrink-0"></i><span>Aliganj, Lucknow, Uttar Pradesh 226024</span></div>
         <div class="flex gap-3"><i data-lucide="clock-4" class="w-5 h-5 text-blush shrink-0"></i><span>Open every day, 10:00 AM – 8:00 PM</span></div>
-        <div class="flex gap-3"><i data-lucide="phone" class="w-5 h-5 text-blush shrink-0"></i><a href="tel:+919415203813" class="hover:text-blush transition-colors">+91 94152 03813</a></div>
+        <div class="flex gap-3"><i data-lucide="phone" class="w-5 h-5 text-blush shrink-0"></i><a href="tel:+919930870979" class="hover:text-blush transition-colors">+91 99308 70979</a></div>
         <div class="flex gap-3"><i data-lucide="mail" class="w-5 h-5 text-blush shrink-0"></i><a href="mailto:info@techfami.com" class="hover:text-blush transition-colors break-all">info@techfami.com</a></div>
       </div>
       <a href="https://www.google.com/maps/search/?api=1&query=Aliganj%2C+Lucknow" class="mt-6 group inline-flex items-center justify-between rounded-xl bg-white/10 px-5 py-4 font-semibold hover:bg-white/15 transition-colors">Open in Google Maps<i data-lucide="arrow-up-right" class="w-5 h-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i></a>
@@ -378,10 +389,10 @@
       <div class="mt-10 lg:mt-auto pt-8 border-t border-ink/10">
         <p class="font-display text-xl">What to bring on your first visit</p>
         <p class="font-hindi text-ink/55">पहली बार आते समय साथ लाएँ</p>
-        <ul class="mt-5 grid sm:grid-cols-3 gap-3 text-sm">
-          <li class="rounded-2xl bg-lilac/60 p-4"><i data-lucide="file-text" class="w-5 h-5 text-indigo"></i><b class="block mt-2 font-semibold">Old reports</b><span class="text-ink/60">X-ray, MRI or doctor's notes</span></li>
-          <li class="rounded-2xl bg-lilac/60 p-4"><i data-lucide="shirt" class="w-5 h-5 text-indigo"></i><b class="block mt-2 font-semibold">Loose clothes</b><span class="text-ink/60">So the area can be checked easily</span></li>
-          <li class="rounded-2xl bg-lilac/60 p-4"><i data-lucide="pill" class="w-5 h-5 text-indigo"></i><b class="block mt-2 font-semibold">Medicine list</b><span class="text-ink/60">Anything you take every day</span></li>
+        <ul class="mt-5 grid grid-cols-3 gap-2 sm:gap-3 text-sm">
+          <li class="rounded-2xl bg-lilac/60 p-3 sm:p-4 text-center sm:text-left"><i data-lucide="file-text" class="w-5 h-5 text-indigo mx-auto sm:mx-0"></i><b class="block mt-2 font-semibold text-[13px] sm:text-sm">Old reports</b><span class="hidden sm:inline text-ink/60">X-ray, MRI or doctor's notes</span></li>
+          <li class="rounded-2xl bg-lilac/60 p-3 sm:p-4 text-center sm:text-left"><i data-lucide="shirt" class="w-5 h-5 text-indigo mx-auto sm:mx-0"></i><b class="block mt-2 font-semibold text-[13px] sm:text-sm">Loose clothes</b><span class="hidden sm:inline text-ink/60">So the area can be checked easily</span></li>
+          <li class="rounded-2xl bg-lilac/60 p-3 sm:p-4 text-center sm:text-left"><i data-lucide="pill" class="w-5 h-5 text-indigo mx-auto sm:mx-0"></i><b class="block mt-2 font-semibold text-[13px] sm:text-sm">Medicine list</b><span class="hidden sm:inline text-ink/60">Anything you take every day</span></li>
         </ul>
       </div>
     </div>
@@ -398,8 +409,8 @@
         <p class="font-hindi text-white/80 mt-1">दर्द का इंतज़ार न करें, आज ही दिखाएँ</p>
       </div>
       <div class="flex flex-wrap gap-3">
-        <a href="tel:+919415203813" class="inline-flex items-center gap-2 rounded-xl bg-white text-ink px-5 py-3.5 font-semibold hover:-translate-y-0.5 active:scale-95 transition"><i data-lucide="phone" class="w-5 h-5"></i>Call now</a>
-        <a href="https://wa.me/919415203813?text=Namaste%20%F0%9F%99%8F%0AHello%20Mahi%20Physiotherapy%20Clinic%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20book%20a%20visit%20with%20Dr.%20Ranjeet.%0A%0AName%3A%20%0AWhere%20it%20hurts%3A%20%0APreferred%20day%20%26%20time%3A%20%0A%0AThank%20you%21" class="inline-flex items-center gap-2 rounded-xl bg-indigo-deep text-white px-5 py-3.5 font-semibold hover:-translate-y-0.5 active:scale-95 transition"><svg class="w-5 h-5 text-blush" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>WhatsApp</a>
+        <a href="tel:+919930870979" class="inline-flex items-center gap-2 rounded-xl bg-white text-ink px-5 py-3.5 font-semibold hover:-translate-y-0.5 active:scale-95 transition"><i data-lucide="phone" class="w-5 h-5"></i>Call now</a>
+        <a href="https://wa.me/919930870979?text=Namaste%20%F0%9F%99%8F%0AHello%20Mahi%20Physiotherapy%20Clinic%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20book%20a%20visit%20with%20Dr.%20Ranjeet.%0A%0AName%3A%20%0AWhere%20it%20hurts%3A%20%0APreferred%20day%20%26%20time%3A%20%0A%0AThank%20you%21" class="inline-flex items-center gap-2 rounded-xl bg-indigo-deep text-white px-5 py-3.5 font-semibold hover:-translate-y-0.5 active:scale-95 transition"><svg class="w-5 h-5 text-blush" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>WhatsApp</a>
       </div>
     </div>
 
@@ -439,7 +450,7 @@
         <p class="text-xs font-semibold uppercase tracking-[.16em] text-blush">Contact</p>
         <ul class="mt-4 space-y-3.5 text-sm">
           <li class="flex gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-blush shrink-0 mt-0.5"></i><span class="text-white/65">Aliganj, Lucknow,<br>Uttar Pradesh 226024</span></li>
-          <li class="flex gap-3"><i data-lucide="phone" class="w-4 h-4 text-blush shrink-0 mt-0.5"></i><a href="tel:+919415203813" class="text-white/65 hover:text-blush transition-colors">+91 94152 03813</a></li>
+          <li class="flex gap-3"><i data-lucide="phone" class="w-4 h-4 text-blush shrink-0 mt-0.5"></i><a href="tel:+919930870979" class="text-white/65 hover:text-blush transition-colors">+91 99308 70979</a></li>
           <li class="flex gap-3"><i data-lucide="mail" class="w-4 h-4 text-blush shrink-0 mt-0.5"></i><a href="mailto:info@techfami.com" class="text-white/65 hover:text-blush transition-colors break-all">info@techfami.com</a></li>
           <li class="flex gap-3"><i data-lucide="clock-4" class="w-4 h-4 text-blush shrink-0 mt-0.5"></i><span class="text-white/65">Every day, 10 AM – 8 PM</span></li>
         </ul>
@@ -461,12 +472,12 @@
 
 <!-- ============ FLOATING CALL + WHATSAPP (always visible) ============ -->
 <div class="fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-50 flex flex-col items-end gap-3 print:hidden" aria-label="Quick contact">
-  <a href="tel:+919415203813" class="group relative grid place-items-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-signal text-white ring-4 ring-signal/25 shadow-[0_10px_30px_-4px_rgba(109,93,252,.75)] hover:scale-110 active:scale-95 transition-transform duration-200" aria-label="Call +91 94152 03813">
+  <a href="tel:+919930870979" class="group relative grid place-items-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-signal text-white ring-4 ring-signal/25 shadow-[0_10px_30px_-4px_color-mix(in_srgb,var(--color-signal)_75%,transparent)] hover:scale-110 active:scale-95 transition-transform duration-200" aria-label="Call +91 99308 70979">
     <span class="fab-glow absolute inset-0 rounded-full bg-signal/50" aria-hidden="true"></span>
     <i data-lucide="phone-call" class="relative w-6 h-6 sm:w-7 sm:h-7"></i>
-    <span class="hidden sm:block absolute right-full mr-3 whitespace-nowrap rounded-full bg-signal text-white text-sm font-semibold px-4 py-2 shadow-lg opacity-0 translate-x-2 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition duration-200">Call +91 94152 03813</span>
+    <span class="hidden sm:block absolute right-full mr-3 whitespace-nowrap rounded-full bg-signal text-white text-sm font-semibold px-4 py-2 shadow-lg opacity-0 translate-x-2 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition duration-200">Call +91 99308 70979</span>
   </a>
-  <a href="https://wa.me/919415203813?text=Namaste%20%F0%9F%99%8F%0AHello%20Mahi%20Physiotherapy%20Clinic%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20book%20a%20visit%20with%20Dr.%20Ranjeet.%0A%0AName%3A%20%0AWhere%20it%20hurts%3A%20%0APreferred%20day%20%26%20time%3A%20%0A%0AThank%20you%21" target="_blank" rel="noopener" class="group relative grid place-items-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-wa text-white ring-4 ring-wa/25 shadow-[0_10px_30px_-4px_rgba(31,168,85,.8)] hover:scale-110 active:scale-95 transition-transform duration-200" aria-label="Chat on WhatsApp">
+  <a href="https://wa.me/919930870979?text=Namaste%20%F0%9F%99%8F%0AHello%20Mahi%20Physiotherapy%20Clinic%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20book%20a%20visit%20with%20Dr.%20Ranjeet.%0A%0AName%3A%20%0AWhere%20it%20hurts%3A%20%0APreferred%20day%20%26%20time%3A%20%0A%0AThank%20you%21" target="_blank" rel="noopener" class="group relative grid place-items-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-wa text-white ring-4 ring-wa/25 shadow-[0_10px_30px_-4px_rgba(31,168,85,.8)] hover:scale-110 active:scale-95 transition-transform duration-200" aria-label="Chat on WhatsApp">
     <span class="fab-glow fab-glow-delay absolute inset-0 rounded-full bg-wa/50" aria-hidden="true"></span>
     <svg class="relative w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
     <span class="hidden sm:block absolute right-full mr-3 whitespace-nowrap rounded-full bg-wa text-white text-sm font-semibold px-4 py-2 shadow-lg opacity-0 translate-x-2 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition duration-200">Chat on WhatsApp</span>
@@ -477,15 +488,28 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
 lucide.createIcons();
-const WHATSAPP = '919415203813';
+const WHATSAPP = '919930870979';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hasGsap = typeof gsap !== 'undefined';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-function onView(el, fn, threshold = .35) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); fn(); } }), { threshold }); io.observe(el); }
+/* reveal-on-scroll that can't be skipped: checks on every scroll frame, and anything
+   already on screen or scrolled past is shown immediately (fast swipes on phones included) */
+const _pending = new Set();
+function _checkPending() {
+  for (const p of [..._pending]) {
+    const r = p.el.getBoundingClientRect();
+    if (r.top < innerHeight * 0.92) { _pending.delete(p); p.fn(); }
+  }
+}
+let _ticking = false;
+addEventListener('scroll', () => { if (!_ticking) { _ticking = true; requestAnimationFrame(() => { _ticking = false; _checkPending(); }); } }, { passive: true });
+addEventListener('resize', _checkPending);
+addEventListener('load', _checkPending);
+function onView(el, fn) { if (!el) return; _pending.add({ el, fn }); requestAnimationFrame(_checkPending); }
 
 /* header + mobile menu */
 const nav = $('#nav');
-addEventListener('scroll', () => nav.classList.toggle('shadow-[0_8px_24px_-18px_rgba(20,24,51,.5)]', scrollY > 10), { passive: true });
+addEventListener('scroll', () => nav.classList.toggle('shadow-[0_8px_24px_-18px_color-mix(in_srgb,var(--color-ink)_50%,transparent)]', scrollY > 10), { passive: true });
 const btn = $('#menuBtn'), menu = $('#mobileMenu');
 btn.addEventListener('click', () => { const open = menu.classList.toggle('grid-rows-[1fr]'); menu.classList.toggle('grid-rows-[0fr]', !open); btn.setAttribute('aria-expanded', open); btn.innerHTML = `<i data-lucide="${open ? 'x' : 'menu'}" class="w-5 h-5"></i>`; lucide.createIcons(); });
 $$('#mobileMenu a').forEach(a => a.addEventListener('click', () => btn.getAttribute('aria-expanded') === 'true' && btn.click()));
@@ -557,6 +581,24 @@ $('#bookForm').addEventListener('submit', e => {
   const done = $('#bookBtn [data-done]'); done.classList.replace('hidden', 'flex');
   if (hasGsap && !reduce) { gsap.fromTo(done, { yPercent: 100 }, { yPercent: 0, duration: .45, ease: 'power3.out' }); gsap.fromTo(done.querySelector('svg'), { scale: 0 }, { scale: 1, duration: .5, ease: 'back.out(2.2)', delay: .2 }); }
 });
+
+/* ============ DEMO: COLOUR STYLES (client picks one, then we keep only that) ============ */
+(function () {
+  const THEMES = {"original": {"name": "Midnight & Violet", "indigo": "#0f1a2e", "indigo-deep": "#0a111f", "signal": "#6d5dfc", "signal-dark": "#5646e8", "paper": "#f6f7f4", "lilac": "#eeedff", "blush": "#d9f99d", "ink": "#0f172a"}, "teal": {"name": "Teal & Peach", "indigo": "#0b3b3c", "indigo-deep": "#072a2b", "signal": "#0f8f8d", "signal-dark": "#0b7472", "paper": "#f4f8f7", "lilac": "#dff2f0", "blush": "#ffd9b3", "ink": "#0d1f1f"}, "coral": {"name": "Navy & Coral", "indigo": "#142b4f", "indigo-deep": "#0c1c36", "signal": "#e5533f", "signal-dark": "#c94130", "paper": "#f7f7f5", "lilac": "#e7edf9", "blush": "#ffd6c8", "ink": "#101a2c"}, "forest": {"name": "Forest & Gold", "indigo": "#1d3a2a", "indigo-deep": "#122719", "signal": "#b7791f", "signal-dark": "#975a16", "paper": "#f7f5ef", "lilac": "#edf2e2", "blush": "#f3e1a1", "ink": "#16221a"}};
+  const opts = document.getElementById('themeOptions'); if (!opts) return;
+  function apply(k, persist) {
+    const t = THEMES[k] || THEMES[Object.keys(THEMES)[0]]; k = THEMES[k] ? k : Object.keys(THEMES)[0];
+    Object.entries(t).forEach(([n, v]) => n !== 'name' && document.documentElement.style.setProperty('--color-' + n, v));
+    opts.querySelectorAll('[data-theme]').forEach(b => { const on = b.dataset.theme === k; b.setAttribute('aria-checked', on);
+      b.classList.toggle('border-stone-900', on); b.classList.toggle('ring-2', on); b.classList.toggle('border-stone-200', !on); });
+    if (persist) { localStorage.setItem('mahiTheme', k); const u = new URL(location); u.searchParams.set('theme', k); history.replaceState(null, '', u); }
+  }
+  opts.innerHTML = Object.entries(THEMES).map(([k, t]) => `<button data-theme="${k}" role="radio" class="shrink-0 inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white pl-1.5 pr-3 py-1 font-semibold ring-stone-900/10 hover:border-stone-400 transition">
+    <span class="flex -space-x-1.5"><span class="w-4 h-4 rounded-full ring-2 ring-white" style="background:${t['indigo']}"></span><span class="w-4 h-4 rounded-full ring-2 ring-white" style="background:${t['signal']}"></span><span class="w-4 h-4 rounded-full ring-2 ring-white border border-black/10" style="background:${t['blush']}"></span></span>${t.name}</button>`).join('');
+  opts.addEventListener('click', e => { const b = e.target.closest('[data-theme]'); if (b) apply(b.dataset.theme, true); });
+  document.getElementById('themeHide').addEventListener('click', () => document.getElementById('themeBar').remove());
+  apply(new URLSearchParams(location.search).get('theme') || localStorage.getItem('mahiTheme') || Object.keys(THEMES)[0], false);
+})();
 </script>
 </body>
 </html>

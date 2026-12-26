@@ -70,7 +70,7 @@ const DEFAULT_SLUG = "mahi-physiotherapy-clinic";   // used when this file is th
 const parts = location.pathname.split('/').filter(Boolean);
 let slug = null, home = '/';
 for (let i = 0; i < parts.length; i++) if (CLIENTS[parts[i]]) { slug = parts[i]; home = '/' + parts.slice(0, i + 1).join('/') + '/'; break; }
-if (!slug && DEFAULT_SLUG) { slug = DEFAULT_SLUG; home = '/'; }
+if (!slug && DEFAULT_SLUG) { slug = DEFAULT_SLUG; home = location.hostname.endsWith('github.io') && parts.length ? '/' + parts[0] + '/' : '/'; }
 if (!slug) { // GitHub project site: keep the repo name (first segment) as base
   home = location.hostname.endsWith('github.io') && parts.length ? '/' + parts[0] + '/' : '/';
 }

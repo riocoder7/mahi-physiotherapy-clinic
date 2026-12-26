@@ -16,7 +16,8 @@ Animations: word rotator (02), interactive body map, us vs them (11), click → 
 ## Confirm with the client before launch
 
 - Address (currently a Lucknow placeholder: Aliganj, Lucknow 226024)
-- Phone / WhatsApp and email: currently TechFami's demo details (+91 99308 70979, info@techfami.com). The number on the clinic board is 94152 03813; switch to it when the doctor agrees (`WHATSAPP` in the script and every `tel:` link)
+- Phone / WhatsApp: +91 94152 03813 (from the clinic board). Confirm it also works on WhatsApp
+- Email: currently TechFami's demo email (info@techfami.com)
 - All fees in the fee list (placeholders)
 - "Free treatment for children": read from the board, confirm exact wording and conditions
 - Doctor's photo (placeholder box in the doctor section)
